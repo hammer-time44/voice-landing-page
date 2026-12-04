@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice — raise it, stack it, get heard</title>
+<style>
+:root{--bg:#fbfbfd;--sf:#fff;--sf2:#f5f5f7;--tx:#1d1d1f;--mu:#6e6e73;--bd:rgba(0,0,0,.1);--ac:#0071e3;--dg:#d70015;--ok:#248a3d;--wa:#bf4800;--nav:rgba(251,251,253,.8);--sh:0 8px 40px rgba(0,0,0,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--sf:#1c1c1e;--sf2:#161618;--tx:#f5f5f7;--mu:#a1a1a6;--bd:rgba(255,255,255,.14);--ac:#2997ff;--dg:#ff453a;--ok:#30d158;--wa:#ff9f0a;--nav:rgba(0,0,0,.72);--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--sf:#1c1c1e;--sf2:#161618;--tx:#f5f5f7;--mu:#a1a1a6;--bd:rgba(255,255,255,.14);--ac:#2997ff;--dg:#ff453a;--ok:#30d158;--wa:#ff9f0a;--nav:rgba(0,0,0,.72);--sh:none;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--bd)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:48px;font-size:13px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto;font-size:16px;font-weight:700}
+nav a{color:var(--mu);cursor:pointer}nav a.on,nav a:hover{color:var(--tx)}
+#bell sup{background:var(--dg);color:#fff;border-radius:9px;padding:0 5px;font-size:10px;margin-left:2px}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin:0}
+h2{font-size:clamp(24px,5vw,34px);letter-spacing:-.025em;margin:0 0 6px}h3{margin:0}
+.hero{text-align:center;padding:60px 0 24px}.hero.s{padding:44px 0 14px}
+.hero p{font-size:clamp(17px,3vw,21px);line-height:1.3;color:var(--mu);max-width:580px;margin:14px auto 22px}
+button{font:inherit;font-size:15px;cursor:pointer;border:0;border-radius:980px;padding:9px 20px;background:var(--sf2);color:var(--ac);transition:.2s}
+button:hover{opacity:.8}.pri{background:var(--ac);color:#fff}.sm{padding:5px 13px;font-size:13px}.dg{color:var(--dg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}.chips button{background:var(--sf2);color:var(--tx);font-size:14px;white-space:nowrap}.chips button.on{background:var(--tx);color:var(--bg)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.seg{display:inline-flex;background:var(--sf2);border-radius:980px;padding:3px}.seg button{background:none;color:var(--tx);padding:6px 15px;font-size:14px}.seg button.on{background:var(--sf);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.v{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;background:var(--sf2);border-radius:22px;padding:20px;margin-bottom:12px;cursor:pointer;transition:transform .25s}.v:hover{transform:scale(1.008)}
+.rk{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--mu);min-width:30px}
+.v h3{font-size:19px;letter-spacing:-.02em;line-height:1.25;margin-bottom:4px}
+.v p{margin:0;color:var(--mu);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.tag{background:var(--sf);border-radius:980px;padding:3px 10px;color:var(--mu)}.tag.h{color:var(--wa)}.tag.g{color:var(--ok)}.tag.b{color:var(--ac)}.tag.r{color:var(--dg)}
+.sup{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--sf);border-radius:16px;padding:10px 14px;min-width:64px;font-weight:700;font-size:18px}
+.sup button{padding:0;background:none;font-size:20px;line-height:1}.sup.on{background:var(--ac);color:#fff}.sup.on button{color:#fff}.sup small{font-size:11px;font-weight:500;opacity:.7}
+.prog{height:6px;background:var(--sf);border-radius:9px;margin-top:12px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .5s}
+.pl{font-size:12px;color:var(--mu);margin-top:5px}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:28px;padding:30px;margin:34px 0;box-shadow:var(--sh)}
+label{display:block;font-size:13px;color:var(--mu);margin:16px 0 6px;font-weight:500}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--sf2);border:1px solid transparent;border-radius:12px;padding:12px 14px;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--ac)}textarea{min-height:100px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;color:var(--tx)}.chk input{width:auto}
+.sim{background:var(--sf2);border-radius:16px;padding:14px;margin-top:14px}.sim h4{margin:0 0 8px;font-size:14px}
+.sim div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;font-size:14px;border-top:1px solid var(--bd)}
+.msg{font-size:14px;margin-top:12px;color:var(--mu)}.err{color:var(--dg)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 24px}
+.grid div{background:var(--sf2);border-radius:20px;padding:18px 12px;text-align:center}.grid b{display:block;font-size:30px;letter-spacing:-.03em}.grid span{color:var(--mu);font-size:13px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.v{grid-template-columns:1fr auto}.rk{display:none}}
+.card{background:var(--sf2);border-radius:22px;padding:20px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gr{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:700;background:var(--sf);flex:none}
+.A{color:var(--ok)}.B{color:var(--ac)}.C{color:var(--wa)}.D{color:var(--dg)}
+.bars div{display:grid;grid-template-columns:90px 1fr 36px;gap:10px;align-items:center;font-size:14px;margin:7px 0}.bars i{display:block;height:10px;background:var(--ac);border-radius:9px}
+.ov{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--bd);font-size:15px;cursor:pointer}
+#sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#sheet>div{background:var(--sf);width:100%;max-width:640px;max-height:90%;overflow:auto;border-radius:28px 28px 0 0;padding:28px 26px calc(34px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){#sheet{align-items:center}#sheet>div{border-radius:28px}}
+.tl{margin:14px 0;padding-left:18px;border-left:2px solid var(--bd)}.tl div{margin:0 0 10px;font-size:14px;color:var(--mu);position:relative}.tl div:before{content:"";position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bd)}.tl .d{color:var(--tx)}.tl .d:before{background:var(--ok)}
+.st{background:var(--sf2);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:14px}.st b{display:block;font-size:13px}
+.resp{border-left:3px solid var(--ok);background:var(--sf2);border-radius:0 14px 14px 0;padding:12px 16px;margin:14px 0;font-size:15px}
+.bd{display:inline-flex;gap:6px;align-items:center;background:var(--sf2);border-radius:980px;padding:8px 14px;margin:4px 6px 4px 0;font-size:14px}.bd.off{opacity:.35}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--tx);color:var(--bg);padding:11px 20px;border-radius:980px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:50}#toast.s{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:30px 22px 50px;border-top:1px solid var(--bd);margin-top:40px}
+[hidden]{display:none!important}
+/* Glassmorphism */
+:root{--bg:#e8ebff;--sf:rgba(255,255,255,.55);--sf2:rgba(255,255,255,.42);--bd:rgba(255,255,255,.7);--nav:rgba(255,255,255,.45);--sh:0 8px 32px rgba(31,38,135,.16)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--sf:rgba(255,255,255,.09);--sf2:rgba(255,255,255,.06);--bd:rgba(255,255,255,.18);--nav:rgba(10,10,30,.45);--sh:0 8px 32px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#000;--sf:rgba(255,255,255,.09);--sf2:rgba(255,255,255,.06);--bd:rgba(255,255,255,.18);--nav:rgba(10,10,30,.45);--sh:0 8px 32px rgba(0,0,0,.45)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40% 38% at 12% 8%,rgba(124,140,255,.65),transparent),radial-gradient(36% 34% at 88% 18%,rgba(255,122,217,.5),transparent),radial-gradient(42% 38% at 72% 92%,rgba(94,234,212,.5),transparent),radial-gradient(34% 34% at 8% 86%,rgba(255,179,107,.5),transparent)}
+.v,.card,.panel,.grid div,.st,.sim,.sup,.seg,.bd,#sheet>div,.resp{-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--bd);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.35)}
+.v:hover{box-shadow:0 14px 44px rgba(31,38,135,.22),inset 0 1px 0 rgba(255,255,255,.4)}
+.v .sup,.card .st,.card .tag,.v .tag{box-shadow:none}
+.tag,.chips button,.seg button.on{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+input,textarea,select{background:rgba(255,255,255,.35);border:1px solid var(--bd);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) input,:root:not([data-theme="light"]) textarea,:root:not([data-theme="light"]) select{background:rgba(255,255,255,.07)}}
+:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:rgba(255,255,255,.07)}
+.pri{box-shadow:0 4px 16px color-mix(in srgb,var(--ac) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.sup.on{background:var(--ac)}
+.prog{background:rgba(120,120,170,.22)}
+button{border:1px solid var(--bd)}.pri,.sup button,.seg button:not(.on){border-color:transparent}
+.scene{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:min(90svh,860px);min-height:520px;overflow:hidden;border-radius:0 0 40px 40px;margin-bottom:34px}
+.scene .art{position:absolute;inset:0;width:100%;height:100%}
+.scene h1{position:absolute;top:2%;left:0;right:0;text-align:center;margin:0;font-size:clamp(90px,26vw,280px);font-weight:800;letter-spacing:-.045em;line-height:1;color:rgba(255,214,190,.38);-webkit-text-stroke:2px rgba(255,255,255,.4);text-shadow:0 4px 0 rgba(255,255,255,.28),0 22px 44px rgba(60,20,90,.4)}
+.scene .gc{position:absolute;left:18px;bottom:18px;width:calc(100% - 36px);max-width:560px;padding:24px 26px 18px;border-radius:30px;color:#fff;font-size:clamp(19px,3.2vw,27px);line-height:1.3;letter-spacing:-.015em;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(255,255,255,.45);box-shadow:0 10px 40px rgba(0,50,80,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.scene .ft{display:flex;justify-content:space-between;font-size:14px;opacity:.8;margin-top:16px}
+.hs{font-size:14px;opacity:.85;margin-top:10px}.rg circle{transform-origin:600px 262px;animation:rg 4.5s ease-out infinite;opacity:0}.rg circle:nth-child(2){animation-delay:1.5s}.rg circle:nth-child(3){animation-delay:3s}@keyframes rg{from{transform:scale(.3);opacity:.8}to{transform:scale(2.4);opacity:0}}.tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
+:root[data-theme="dark"] body{background:#000}:root[data-theme="dark"] body::before{display:none}:root[data-theme="dark"]{--sf:rgba(255,255,255,.08);--sf2:rgba(255,255,255,.055);--bd:rgba(255,255,255,.14);--nav:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Voice</b><a data-v="home" class="on">Trending</a><a data-v="big">Big picture</a><a data-v="camp">Campaigns</a><a data-v="acct">Accountability</a><a data-v="raise">Raise</a><a id="bell">🔔</a><a id="who">Sign in</a><a id="theme">◐</a></div></nav>
+<main class="wrap">
+
+<section id="home">
+<div class="scene">
+<svg class="art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241f66"/><stop offset=".45" stop-color="#8a4fa8"/><stop offset=".72" stop-color="#ff8a6b"/><stop offset="1" stop-color="#ffd7a0"/></linearGradient><radialGradient id="sn"><stop offset="0" stop-color="#fff1c9"/><stop offset=".5" stop-color="#ffc98a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a6b" stop-opacity="0"/></radialGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2468"/><stop offset="1" stop-color="#120d2e"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#sk)"/>
+<g id="st" fill="#fff"></g>
+<circle cx="600" cy="520" r="230" fill="url(#sn)"/><circle cx="600" cy="520" r="90" fill="#ffe7b8"/>
+<path d="M0 540 Q200 470 420 520 T800 500 T1200 480 L1200 600 L0 600Z" fill="#5a3585" opacity=".7"/>
+<g class="rg" fill="none" stroke="#fff" stroke-width="3"><circle cx="600" cy="262" r="120"/><circle cx="600" cy="262" r="120"/><circle cx="600" cy="262" r="120"/></g>
+<g fill="#241a4a"><rect x="200" y="455" width="170" height="130"/><rect x="380" y="410" width="180" height="170"/><rect x="640" y="400" width="180" height="180"/><rect x="830" y="445" width="180" height="140"/><rect x="575" y="300" width="50" height="280"/><polygon points="575,300 600,225 625,300"/><rect x="555" y="296" width="90" height="10"/></g>
+<circle cx="600" cy="345" r="17" fill="#ffd7a0"/><path d="M600 334V345H609" stroke="#241a4a" stroke-width="2.5" fill="none"/>
+<g id="wn" fill="#ffd89a"></g>
+<g fill="#1c1440"><circle cx="90" cy="540" r="62"/><circle cx="150" cy="560" r="48"/><circle cx="1110" cy="535" r="66"/><circle cx="1050" cy="560" r="46"/></g>
+<rect y="580" width="1200" height="220" fill="url(#gd)"/>
+<polygon points="560,580 640,580 760,800 440,800" fill="#ffb88a" opacity=".22"/>
+<g id="pp" fill="#0e0a26" stroke="#0e0a26" stroke-linecap="round"></g></svg>
+<h1>Voice</h1>
+<div class="gc"><div>Every voice adds weight. Raise it, stack it, and watch the whole campus move.</div><div class="hs"><span id="hs"></span></div><div style="margin-top:14px"><button class="pri" data-go="raise">Raise a voice</button></div><div class="ft"><span>📍 VIT Campus</span><span id="clk"></span></div></div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="bar"><div class="seg" id="seg"><button data-s="t" class="on">Trending</button><button data-s="n">New</button><button data-s="m">Most supported</button></div><input id="se" placeholder="Search voices" style="max-width:220px;padding:8px 14px;border-radius:980px"></div>
+<div id="list"></div>
+</section>
+
+<section id="big" hidden>
+<div class="hero s"><h2 style="font-size:40px">The big picture</h2><p>Behind every complaint is a root problem. Every support, story, idea and helper adds weight to it, so no single voice is ever lost.</p>
+<div class="msg">Support +1 · Idea +3 · Your story +3 · Comment +2 · Offer to help +2 · New voice +5</div></div>
+<div id="bl"></div></section>
+<section id="camp" hidden>
+<div class="hero s"><h2 style="font-size:40px">Campaigns</h2><p>Related voices bundled into one goal, one deadline, one ask.</p><button class="pri" id="newc">Start a campaign</button></div>
+<div id="cl"></div>
+</section>
+
+<section id="acct" hidden>
+<div class="hero s"><h2 style="font-size:40px">Accountability</h2><p>Every organisation is graded in public on how quickly and often it responds.</p>
+<label class="chk" style="justify-content:center"><input type="checkbox" id="asorg"> Demo: act as organisation (can respond to voices)</label></div>
+<div class="grid" id="ins"></div>
+<h3 style="margin:10px 0 12px">Scorecards</h3><div id="sc"></div>
+<h3 style="margin:26px 0 12px">Voices by category</h3><div class="card bars" id="bars"></div>
+<h3 style="margin:26px 0 12px">Wins wall</h3><div id="wins"></div>
+</section>
+
+<section id="raise" hidden><div class="panel">
+<h2>Raise a voice</h2><p class="msg" style="margin-top:0">Be specific. We’ll suggest similar voices so you can stack instead of duplicating.</p>
+<label for="ti">What’s the issue?</label><input id="ti" maxlength="90" placeholder="e.g. Wi-Fi in Hostel Block C keeps dropping">
+<div class="sim" id="sim" hidden></div>
+<label for="bo">Details</label><textarea id="bo" maxlength="500" placeholder="What’s happening, since when, who is affected?"></textarea>
+<div class="row" style="gap:12px;align-items:flex-start"><div style="flex:1;min-width:150px"><label for="ca">Category</label><select id="ca"></select></div><div style="flex:1;min-width:150px"><label for="og">Directed to</label><select id="og"></select></div><div style="flex:1;min-width:150px"><label for="wh">Where</label><input id="wh" placeholder="e.g. Block C, Library"></div></div>
+<label for="rp">Root problem it adds weight to</label><select id="rp"></select>
+<label class="chk"><input type="checkbox" id="ev"> Attach evidence (photo or screenshot, demo)</label>
+<label class="chk"><input type="checkbox" id="an"> Post anonymously (your name stays hidden)</label>
+<label class="chk"><input type="checkbox" id="cf"> Confidential report: sent privately to the organisation, never shown publicly (for harassment, safety or sensitive issues)</label>
+<div style="margin-top:20px"><button class="pri" id="post">Raise voice</button></div><div class="msg err" id="pm"></div>
+</div></section>
+</main>
+<footer>Front-end demo with mock data. Nothing is saved. Sign-in, supports and responses are simulated.</footer>
+<div id="sheet" hidden></div><div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H=36e5,D=864e5,MS=[25,100,250],ORGS=['Student Council','Hostel Committee','Academic Office','Mess Committee','Transport Office','Placement Cell'],CATS=['Academics','Hostel','Food','Transport','Campus','Placements'];
+let id=0,cid=0,user=null,filt='All',sort='t',q='',supported=new Set(),backed=new Set(),open=null,priv={};
+const N=[{t:Date.now()-2*H,x:'Hostel Committee responded to “Hostel Wi-Fi keeps dropping in Block C every evening”.',u:1},{t:Date.now()-20*H,x:'Mess Committee is overdue on “Mess serves undercooked rice twice a week”.',u:1}];
+const V=[
+["Hostel Wi-Fi keeps dropping in Block C every evening","Between 7 and 11pm the network is nearly unusable. Online labs and assignment uploads fail. It has been like this for three weeks.","Hostel","Hostel Committee","Block C",212,38,[["Anon","Same in Block D after 8pm."],["Riya","Missed a submission deadline because of this."]],"In progress","The network team is testing two new access points in Block C. We expect to finish by Friday.",10,3,0,2],
+["Mess serves undercooked rice twice a week","Multiple students have raised this verbally. We need a hygiene audit and a feedback register at the counter.","Food","Mess Committee","Main Mess",148,52,[["Anon","Found stones in dal yesterday too."]],"","",9,0,0,1],
+["Publish the end-sem schedule at least 30 days before exams","Overlapping papers and last-minute notices are hurting preparation, especially for students with backlogs.","Academics","Academic Office","Academic Block",96,40,[],"","",5,0,0,0],
+["Add a late-night bus from main gate to hostels","The last bus leaves at 8:30pm. Students returning from labs and the library walk in the dark.","Transport","Transport Office","Main Gate",74,31,[["Karthik","Library closes at 10 so this matters."]],"","",3,0,0,1],
+["Open the library until midnight during exam weeks","Study spaces in hostels are crowded and noisy. Extended hours during exams is a small ask.","Campus","Student Council","Library",63,11,[],"","",2,0,0,0],
+["Share placement eligibility criteria before registration","Criteria change after we register. Please publish them in advance and keep them fixed.","Placements","Placement Cell","Placement Cell",41,19,[],"","",1,0,0,0],
+["Make lab manuals available free online","Printed manuals cost money and are often out of stock before labs begin.","Academics","Academic Office","Labs",133,27,[["Anon","Costs me ₹400 a sem."]],"Acknowledged","We will upload manuals to the portal from next semester.",14,4,0,1],
+["Water coolers on 3rd floor of the lab block are out of order","Broken for over a month. Students carry bottles up from the ground floor.","Campus","Student Council","Lab Block",27,9,[],"Resolved","Coolers repaired and filters replaced on 28 Nov.",20,5,12,0],
+["Extend canteen hours to 10pm","Evening labs end late and the canteen shuts at 7.","Food","Mess Committee","Canteen",88,14,[],"Resolved","Canteen now stays open until 10pm on weekdays.",18,2,6,1],
+["Quiet hours should be enforced in girls’ hostel after 11pm","Loud music from the common area disrupts sleep before morning exams.","Hostel","Hostel Committee","Girls’ Hostel",18,6,[],"","",0,0,0,0]
+].map((r,i)=>({id:++id,t:Date.now()-(i+1)*9*H-r[10]*D,title:r[0],body:r[1],cat:r[2],org:r[3],where:r[4],sup:r[5],r:r[6],anon:true,name:'Anonymous',stack:r[7].map(s=>({n:s[0],note:s[1]})),status:r[8],resp:r[9],esc:r[5]>=25?Date.now()-r[10]*D:0,rd:r[11],rv:r[12],ev:r[13],cm:[]}));
+const C=[{id:++cid,title:"Better hostel life",goal:500,orgs:"Hostel Committee, Mess Committee",vids:[1,2,10],backers:41,up:["Meeting with the warden scheduled for next week.","Campaign reached 250 combined supports."]},{id:++cid,title:"Fair exam scheduling",goal:300,orgs:"Academic Office",vids:[3,7],backers:22,up:["Petition handed to the Academic Office."]}];
+const R=[{id:1,name:"Basic living conditions",desc:"Wi-Fi, food, water and hostel life: the everyday basics every student depends on.",vids:[1,2,8,9,10]},{id:2,name:"Academic fairness & access",desc:"Schedules, materials and eligibility rules should be early, fair and free.",vids:[3,6,7]},{id:3,name:"A safe, reachable campus",desc:"Getting around, studying late and staying safe on campus.",vids:[4,5]}];
+R.forEach(r=>r.vids.forEach(i=>V[i-1].rp=r.id));
+V.forEach(v=>{v.ideas=[];v.vol=0});
+V[0].ideas=[{n:"Karthik",x:"Add a per-block bandwidth dashboard so outages are visible.",up:34,adopt:0},{n:"Anon",x:"Schedule heavy updates after 1am, not in the evening.",up:21,adopt:0}];
+V[1].ideas=[{n:"Riya",x:"Publish a weekly hygiene score on the mess notice board.",up:46,adopt:0}];
+V[2].ideas=[{n:"Anon",x:"Publish exam dates in the first week of the semester.",up:29,adopt:0}];
+V[3].ideas=[{n:"Meera",x:"Run a night shuttle on a 30-minute loop until 11pm.",up:38,adopt:0}];
+V[0].vol=12;V[3].vol=9;V[6].vol=7;
+const LV=[150,500,1200],LN=['Organisations','Dean’s office','Vice-Chancellor'],U=[],rsvp=new Set();
+const pts=v=>v.sup+3*v.stack.length+2*v.cm.length+3*v.ideas.length+2*v.vol;
+const rname=v=>(R.find(r=>r.id===v.rp)||{name:'General'}).name;
+function gain(v,p){U.push({rp:v.rp,p});toast('+'+p+' toward “'+rname(v)+'”')}
+const stk=v=>v.stack.length+1,vid=i=>V.find(v=>v.id===i);
+const score=v=>(v.r*3+v.sup)/Math.pow(1+(Date.now()-v.t)/H/72,.5);
+const status=v=>v.status||(v.sup>=MS[1]?'Escalated · response due':v.sup>=MS[0]?'Escalated':'Gathering support');
+const next=v=>MS.find(m=>v.sup<m);
+const ago=t=>{const h=Math.floor((Date.now()-t)/H);return h<1?'just now':h<24?h+'h ago':Math.floor(h/24)+'d ago'};
+function sla(v){if(!v.esc||v.resp)return null;const d=Math.ceil((v.esc+7*D-Date.now())/D);return d<0?{t:'Overdue by '+(-d)+'d',c:'r'}:{t:'Response due in '+d+'d',c:'h'}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('s');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('s'),2400)}
+function ping(x){N.unshift({t:Date.now(),x,u:1});bell()}
+function bell(){const u=N.filter(n=>n.u).length;$('#bell').innerHTML='🔔'+(u?'<sup>'+u+'</sup>':'')}
+function sheet(h){const s=$('#sheet');s.hidden=false;const y=s.firstChild?s.firstChild.scrollTop:0;s.innerHTML='<div>'+h+'</div>';s.firstChild.scrollTop=y}
+const close=()=>{open=null;$('#sheet').hidden=true};
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')close()};
+function ask(then){
+ if(user)return then();
+ sheet(`<h2>Sign in</h2><p class="msg" style="margin-top:0">Verified VIT students only. This keeps every voice real.</p><label for="em">VIT email</label><input id="em" type="email" placeholder="name2023@vitstudent.ac.in"><div class="msg err" id="em1"></div><div style="margin-top:18px;display:flex;gap:10px"><button class="pri" id="go">Continue</button><button id="x">Cancel</button></div>`);
+ $('#x').onclick=close;
+ $('#go').onclick=()=>{const e=$('#em').value.trim().toLowerCase();if(!/^[^@\s]+@vitstudent\.ac\.in$/.test(e)){$('#em1').textContent='Use your @vitstudent.ac.in email.';return}user=e.split('@')[0];$('#who').textContent=user;close();toast('Signed in (demo)');then()};
+}
+function card(v,rank){
+ const n=next(v),prev=MS[MS.indexOf(n)-1]||0,pc=n?Math.round((v.sup-prev)/(n-prev)*100):100,s=status(v),on=supported.has(v.id),sl=sla(v);
+ return `<div class="v" data-o="${v.id}"><div class="rk">${rank||''}</div><div><h3>${esc(v.title)}</h3><p>${esc(v.body)}</p>
+ <div class="meta"><span class="tag">${v.cat}</span><span class="tag b">→ ${v.org}</span><span class="tag">📍 ${esc(v.where)}</span>${v.ev?`<span class="tag">📎 ${v.ev}</span>`:''}${stk(v)>1?`<span class="tag h">⧉ ${stk(v)} stacked</span>`:''}<span class="tag ${/Resolved/.test(s)?'g':/Escal|progress|Ack/i.test(s)?'h':''}">${s}</span>${sl?`<span class="tag ${sl.c}">⏱ ${sl.t}</span>`:''}</div>
+ ${n?`<div class="prog"><i style="width:${pc}%"></i></div><div class="pl">${n-v.sup} more to ${n===MS[0]?'escalate to '+v.org:'reach '+n}</div>`:''}</div>
+ <div class="sup ${on?'on':''}"><button data-s="${v.id}" aria-label="Support">▲</button>${v.sup}<small>${on?'Supported':'support'}</small></div></div>`;
+}
+function home(){
+ $('#chips').innerHTML=['All',...CATS].map(c=>`<button class="${c===filt?'on':''}" data-c="${c}">${c}</button>`).join('');
+ let L=V.filter(v=>(filt==='All'||v.cat===filt)&&(v.title+v.body+v.where).toLowerCase().includes(q));
+ L.sort((a,b)=>sort==='t'?score(b)-score(a):sort==='n'?b.t-a.t:b.sup-a.sup);
+ $('#list').innerHTML=L.map((v,i)=>card(v,sort==='t'?i+1:'')).join('')||'<p class="msg">No voices match.</p>';
+}
+function campaigns(){
+ $('#cl').innerHTML=C.map(c=>{const sp=c.vids.reduce((s,i)=>s+vid(i).sup,0)+c.backers+(backed.has(c.id)?1:0),pc=Math.min(100,Math.round(sp/c.goal*100));
+ return `<div class="card"><div class="row"><h3>${esc(c.title)}</h3><span class="tag b">→ ${esc(c.orgs)}</span></div>
+ <div class="prog"><i style="width:${pc}%"></i></div><div class="pl">${sp} of ${c.goal} combined supports · ${c.vids.length} voices bundled</div>
+ ${c.vids.map(i=>`<div class="ov" data-o="${i}"><span>${esc(vid(i).title)}</span><span class="tag">${vid(i).sup}</span></div>`).join('')}
+ ${c.up.map(u=>`<div class="st"><b>Update</b>${esc(u)}</div>`).join('')}
+ <div style="margin-top:12px"><button class="${backed.has(c.id)?'':'pri'}" data-b="${c.id}">${backed.has(c.id)?'Backed ✓':'Back this campaign'}</button></div></div>`}).join('');
+}
+function acct(){
+ const sup=V.reduce((s,v)=>s+v.sup,0),res=V.filter(v=>v.status==='Resolved').length,esc_=V.filter(v=>v.esc),rr=esc_.length?Math.round(esc_.filter(v=>v.resp).length/esc_.length*100):0;
+ $('#ins').innerHTML=`<div><b>${V.length}</b><span>Voices</span></div><div><b>${sup.toLocaleString()}</b><span>Supports</span></div><div><b>${Math.round(res/V.length*100)}%</b><span>Resolved</span></div><div><b>${rr}%</b><span>Escalated voices answered</span></div>`;
+ const rows=ORGS.map(o=>{const e=V.filter(v=>v.org===o&&v.esc),a=e.filter(v=>v.resp),od=e.filter(v=>sla(v)&&sla(v).c==='r').length,rate=e.length?a.length/e.length:1,avg=a.length?a.reduce((s,v)=>s+v.rd,0)/a.length:0,
+  s=rate*60+(avg<=3?40:avg<=5?28:12)-od*12,g=s>=80?'A':s>=62?'B':s>=45?'C':'D';return{o,e,a,od,avg,g,s,p:priv[o]||0,l:V.filter(v=>v.org===o)}}).sort((a,b)=>b.s-a.s);
+ $('#sc').innerHTML=rows.map(r=>`<div class="card"><div class="row"><div style="display:flex;gap:14px;align-items:center"><div class="gr ${r.g}">${r.g}</div><div><h3>${r.o}</h3><span class="msg" style="margin:0">${r.l.length} voices · ${r.e.length} escalated · ${r.a.length} answered${r.a.length?` · avg ${r.avg.toFixed(1)}d to respond`:''}${r.p?` · ${r.p} private`:''}</span></div></div>${r.od?`<span class="tag r">${r.od} overdue</span>`:'<span class="tag g">On track</span>'}</div>${r.l.map(v=>`<div class="ov" data-o="${v.id}"><span>${esc(v.title)}</span><span class="tag">${v.sup}</span></div>`).join('')}</div>`).join('');
+ const cc=CATS.map(c=>[c,V.filter(v=>v.cat===c).reduce((s,v)=>s+v.sup,0)]),mx=Math.max(...cc.map(x=>x[1]),1);
+ $('#bars').innerHTML=cc.map(x=>`<div><span>${x[0]}</span><i style="width:${x[1]/mx*100}%"></i><span>${x[1]}</span></div>`).join('');
+ $('#wins').innerHTML=V.filter(v=>v.status==='Resolved').map(v=>`<div class="card" data-o="${v.id}" style="cursor:pointer"><div class="row"><h3 style="font-size:18px">${esc(v.title)}</h3><span class="tag g">✓ Fixed in ${v.rv} days</span></div><p class="msg">${v.sup} supports · answered in ${v.rd} days by ${v.org}</p></div>`).join('')||'<p class="msg">No wins yet.</p>';
+}
+function rs(r){const L=V.filter(v=>v.rp===r.id),pt=L.reduce((s,v)=>s+pts(v),0),lv=LV.filter(x=>pt>=x).length;return{L,pt,lv,nx:LV[lv],reach:L.reduce((s,v)=>s+v.sup,0)}}
+function big(){$('#bl').innerHTML=R.map(r=>{const s=rs(r),b=LV[s.lv-1]||0,pc=s.nx?Math.round((s.pt-b)/(s.nx-b)*100):100,my=U.filter(u=>u.rp===r.id).reduce((a,u)=>a+u.p,0);
+return `<div class="card" data-r="${r.id}" style="cursor:pointer"><div class="row"><h3>${r.name}</h3><span class="tag ${s.lv?'h':''}">${s.lv?'Escalated to '+LN[s.lv-1]:'Building weight'}</span></div><p class="msg" style="margin:6px 0 0">${r.desc}</p><div class="prog"><i style="width:${pc}%"></i></div><div class="pl">${s.pt} points${s.nx?' · '+(s.nx-s.pt)+' to reach '+LN[s.lv]:' · top level reached'} · ${s.L.length} voices · ${s.reach} supports${my?' · you added '+my:''}</div></div>`}).join('')}
+function root(i){
+ const r=R.find(x=>x.id===i),s=rs(r),tot=Math.max(s.pt,1);open=null;
+ const pl={};s.L.forEach(v=>pl[v.where]=(pl[v.where]||0)+pts(v));const P=Object.entries(pl).sort((a,b)=>b[1]-a[1]);
+ const ideas=s.L.flatMap(v=>v.ideas.map(x=>({...x,v}))).sort((a,b)=>b.up-a.up).slice(0,4);
+ const my=U.filter(u=>u.rp===i),mp=my.reduce((a,u)=>a+u.p,0),help=s.L.reduce((a,v)=>a+v.vol,0);
+ sheet(`<div class="row"><h2>${r.name}</h2><button class="sm" id="x">Close</button></div><p style="color:var(--mu);margin-top:0">${r.desc}</p>
+ <div class="grid" style="grid-template-columns:repeat(4,1fr)"><div><b>${s.pt}</b><span>Points</span></div><div><b>${s.L.length}</b><span>Voices</span></div><div><b>${s.reach}</b><span>Supports</span></div><div><b>${help}</b><span>Helpers</span></div></div>
+ <b>Escalation ladder</b><div class="tl">${LV.map((x,k)=>`<div class="${s.pt>=x?'d':''}">${x} points · ${LN[k]}${k===0?' respond within 7 days':k===1?' hold an open town hall':' take a policy decision'}</div>`).join('')}</div>
+ ${s.lv>=2?`<div class="resp"><b>Open town hall · Fri 5:00pm · Main Auditorium</b><br>The Dean’s office will present a plan for this problem and answer students directly.<div style="margin-top:10px"><button class="sm ${rsvp.has(i)?'':'pri'}" data-rv="${i}">${rsvp.has(i)?'RSVP confirmed ✓':'RSVP'}</button></div></div>`:''}
+ <b>Every voice counts: share of the problem</b>${s.L.sort((a,b)=>pts(b)-pts(a)).map(v=>{const sh=Math.round(pts(v)/tot*100);return `<div data-vo="${v.id}" style="cursor:pointer;margin:14px 0"><div class="row"><span>${esc(v.title)}</span><span class="tag b">${sh}%</span></div><div class="prog" style="margin-top:6px"><i style="width:${sh}%"></i></div><div class="pl">${v.sup} supports · ${v.stack.length} stories · ${v.ideas.length} ideas · ${v.vol} helpers</div></div>`}).join('')}
+ <b>Where it hurts most</b><div class="bars" style="margin:6px 0 16px">${P.map(p=>`<div><span>${esc(p[0])}</span><i style="width:${p[1]/P[0][1]*100}%"></i><span>${p[1]}</span></div>`).join('')}</div>
+ <b>Top solution ideas</b>${ideas.map(x=>`<div class="st"><b>${esc(x.n)} · ▲ ${x.up}${x.adopt?' · ✓ Adopted by '+x.v.org:''}</b>${esc(x.x)}</div>`).join('')||'<p class="msg">No ideas yet. Open a voice and propose one.</p>'}
+ <div class="st" style="margin-top:16px"><b>Your contribution</b>${mp?`You have added ${mp} points through ${my.length} action${my.length>1?'s':''}. That is ${Math.round(mp/Math.max(s.pt,1)*100)}% of the weight behind this problem.`:'You have not contributed yet. Support a voice, share your story or propose a fix to add weight.'}</div>`);
+ $('#x').onclick=close;
+}
+function render(){home();campaigns();acct();big();bell();if(open)detail(open)}
+function support(i){ask(()=>{const v=vid(i);if(supported.has(i)){supported.delete(i);v.sup--;v.r--}else{supported.add(i);v.sup++;v.r++;gain(v,1);if(MS.includes(v.sup)){if(v.sup===25&&!v.esc)v.esc=Date.now();ping('“'+v.title+'” reached '+v.sup+' supports'+(v.sup===25?' and was escalated to '+v.org:''));toast('Milestone: '+v.sup+' supports')}}render()})}
+function detail(i){
+ open=i;const v=vid(i),s=status(v),on=supported.has(i),asOrg=$('#asorg').checked,sl=sla(v);
+ const ms=MS.map(m=>`<div class="${v.sup>=m?'d':''}">${m} supports · ${m===25?'escalated to '+v.org+' (7 days to respond)':m===100?'public response expected':'priority review'}</div>`).join('');
+ sheet(`<div class="row"><div class="meta" style="margin:0"><span class="tag">${v.cat}</span><span class="tag b">→ ${v.org}</span><span class="tag">📍 ${esc(v.where)}</span><span class="tag h">${s}</span>${sl?`<span class="tag ${sl.c}">⏱ ${sl.t}</span>`:''}</div><button class="sm" id="cl2">Close</button></div>
+ <h2 style="margin-top:14px">${esc(v.title)}</h2><p style="color:var(--mu)">${esc(v.body)}</p><p class="msg">Raised ${ago(v.t)} by ${esc(v.name)}${v.ev?` · 📎 ${v.ev} evidence file${v.ev>1?'s':''}`:''}</p>
+ <div class="row" style="justify-content:flex-start;margin:12px 0"><button class="${on?'':'pri'}" data-s2="${v.id}">${on?'Withdraw support':'▲ Support · '+v.sup}</button><button id="shr">Share</button><button id="rep" class="dg">Report</button></div>
+ <p class="msg" style="margin-top:0">${v.sup} supports across ${stk(v)} stacked voice${stk(v)>1?'s':''}</p>
+ <div class="st"><b>Part of: ${esc(rname(v))}</b>This voice adds ${pts(v)} points to the root problem. <a style="color:var(--ac);cursor:pointer" data-r="${v.rp}">See the big picture →</a><br><button class="sm" id="vol" style="margin-top:8px">🙋 I can help · ${v.vol}</button></div>
+ ${v.resp?`<div class="resp"><b>${v.org}</b><br>${esc(v.resp)}</div>`:''}
+ <b>Escalation path</b><div class="tl">${ms}</div>
+ ${v.stack.length?`<b>Stacked voices</b>${v.stack.map(x=>`<div class="st"><b>${esc(x.n)}</b>${esc(x.note)}</div>`).join('')}`:''}
+ <div style="margin:14px 0 22px"><label for="sn">Stack your voice</label><input id="sn" placeholder="How does this affect you?"><div style="margin-top:10px"><button class="sm pri" id="stk">Stack my voice</button></div></div>
+ <b>Solution ideas · ${v.ideas.length}</b>${v.ideas.sort((a,b)=>b.up-a.up).map((x,k)=>`<div class="st"><div class="row"><div><b>${esc(x.n)}${x.adopt?' · ✓ Adopted by '+v.org:''}</b>${esc(x.x)}</div><div>${asOrg&&!x.adopt?`<button class="sm" data-ad="${v.id}:${k}">Adopt</button> `:''}<button class="sm" data-iu="${v.id}:${k}">▲ ${x.up}</button></div></div></div>`).join('')}<div style="display:flex;gap:8px;margin:8px 0 18px"><input id="idi" placeholder="Propose a fix"><button class="sm pri" id="idb">Add</button></div>
+ <b>Discussion · ${v.cm.length}</b>${v.cm.map(c=>`<div class="st"><b>${esc(c.n)}</b>${esc(c.x)}</div>`).join('')}<div style="display:flex;gap:8px;margin-top:8px"><input id="cmi" placeholder="Add a comment"><button class="sm pri" id="cmb">Post</button></div>
+ ${asOrg?`<div class="st" style="margin-top:20px"><b>Respond as ${v.org} (demo)</b><textarea id="rt" style="margin:8px 0"></textarea><select id="rs"><option>Acknowledged</option><option>In progress</option><option>Resolved</option></select><div style="margin-top:10px"><button class="sm pri" id="rp">Post response</button></div></div>`:''}`);
+ $('#cl2').onclick=close;$('#sheet').querySelector('[data-s2]').onclick=()=>support(v.id);
+ $('#shr').onclick=()=>{try{navigator.clipboard.writeText(v.title+' — support this voice')}catch(e){}toast('Link copied (demo)')};
+ $('#rep').onclick=()=>toast('Reported to moderators');
+ $('#vol').onclick=()=>ask(()=>{v.vol++;gain(v,2);render()});
+ $('#idb').onclick=()=>ask(()=>{const x=$('#idi').value.trim();if(!x)return;v.ideas.push({n:user,x,up:1,adopt:0});gain(v,3);render()});
+ $('#stk').onclick=()=>ask(()=>{const n=$('#sn').value.trim();if(!n)return toast('Add a short note');v.stack.push({n:user,note:n});if(!supported.has(v.id)){supported.add(v.id);v.sup++;v.r++}gain(v,3);render()});
+ $('#cmb').onclick=()=>ask(()=>{const x=$('#cmi').value.trim();if(!x)return;v.cm.push({n:user,x});gain(v,2);render()});
+ if(asOrg)$('#rp').onclick=()=>{const t=$('#rt').value.trim();if(!t)return toast('Write a response');v.resp=t;v.status=$('#rs').value;v.rd=Math.max(1,Math.round((Date.now()-v.esc)/D))||1;if(v.status==='Resolved')v.rv=v.rv||Math.max(v.rd,1);if(supported.has(v.id))ping(v.org+' responded to “'+v.title+'”');toast('Response posted');render()};
+}
+function notifs(){N.forEach(n=>n.u=0);bell();sheet(`<div class="row"><h2>Notifications</h2><button class="sm" id="x">Close</button></div>${N.map(n=>`<div class="st"><b>${ago(n.t)}</b>${esc(n.x)}</div>`).join('')}`);$('#x').onclick=close}
+function profile(){
+ const raised=V.filter(v=>v.mine).length,stacked=V.reduce((s,v)=>s+v.stack.filter(x=>x.n===user).length,0),amp=supported.size,win=[...supported].some(i=>vid(i).status==='Resolved');
+ const B=[['📣','First voice',raised>=1],['⧉','Stacker',stacked>=1],['🔊','Amplifier (5 supports)',amp>=5],['🏆','Change maker (backed a fixed issue)',win]];
+ sheet(`<div class="row"><h2>${esc(user)}</h2><button class="sm" id="x">Close</button></div><p class="msg" style="margin-top:0">${raised} raised · ${stacked} stacked · ${amp} supported</p>${B.map(b=>`<span class="bd ${b[2]?'':'off'}">${b[0]} ${b[1]}</span>`).join('')}<h3 style="margin:18px 0 6px">My impact</h3>${R.map(r=>{const p=U.filter(u=>u.rp===r.id).reduce((a,u)=>a+u.p,0);return `<div class="ov"><span>${r.name}</span><span class="tag ${p?'b':''}">+${p}</span></div>`}).join('')}<div style="margin-top:20px"><button class="dg" id="so">Sign out</button></div>`);
+ $('#x').onclick=close;$('#so').onclick=()=>{user=null;$('#who').textContent='Sign in';close();toast('Signed out')};
+}
+function newCamp(){
+ ask(()=>{sheet(`<h2>Start a campaign</h2><label for="ct">Title</label><input id="ct" maxlength="60" placeholder="e.g. Safer evening commute"><label for="cg">Goal</label><select id="cg"><option>200</option><option>300</option><option>500</option><option>1000</option></select><label>Bundle voices</label>${V.filter(v=>v.status!=='Resolved').map(v=>`<label class="chk"><input type="checkbox" value="${v.id}"> ${esc(v.title)}</label>`).join('')}<div class="msg err" id="cm"></div><div style="margin-top:16px;display:flex;gap:10px"><button class="pri" id="mk">Create</button><button id="x">Cancel</button></div>`);
+ $('#x').onclick=close;$('#mk').onclick=()=>{const t=$('#ct').value.trim(),ids=[...document.querySelectorAll('#sheet input[type=checkbox]:checked')].map(c=>+c.value);if(t.length<5||ids.length<2){$('#cm').textContent='Add a title and pick at least 2 voices.';return}
+  C.unshift({id:++cid,title:t,goal:+$('#cg').value,orgs:[...new Set(ids.map(i=>vid(i).org))].join(', '),vids:ids,backers:1,up:[]});backed.add(cid);close();toast('Campaign created');render()}});
+}
+document.addEventListener('click',e=>{
+ const t=e.target,s=t.dataset.s,o=t.closest('[data-o]'),b=t.dataset.b,iu=t.dataset.iu,ad=t.dataset.ad,rr=t.closest('[data-r]'),rv=t.dataset.rv,vo=t.closest('[data-vo]');
+ if(iu)return ask(()=>{const[a,k]=iu.split(':'),v=vid(+a);v.ideas[+k].up++;gain(v,1);render()});
+ if(ad){const[a,k]=ad.split(':'),v=vid(+a);v.ideas[+k].adopt=1;ping(v.org+' adopted an idea on “'+v.title+'”');toast('Idea adopted');return render()}
+ if(rv){rsvp.has(+rv)?rsvp.delete(+rv):rsvp.add(+rv);toast(rsvp.has(+rv)?'RSVP confirmed (demo)':'RSVP cancelled');return root(+rv)}
+ if(vo)return detail(+vo.dataset.vo);
+ if(rr)return root(+rr.dataset.r);
+ if(s&&t.closest('#list'))return support(+s);
+ if(t.dataset.c){filt=t.dataset.c;return home()}
+ if(t.closest('#seg')&&t.dataset.s){sort=t.dataset.s;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===t));return home()}
+ if(b)return ask(()=>{const c=+b;backed.has(c)?backed.delete(c):backed.add(c);campaigns()});
+ if(o&&!t.closest('#sheet'))return detail(+o.dataset.o);
+});
+$('#se').oninput=e=>{q=e.target.value.toLowerCase();home()};
+$('#asorg').onchange=()=>{if(open)detail(open)};
+$('#newc').onclick=newCamp;
+$('#bell').onclick=notifs;
+$('#who').onclick=()=>user?profile():ask(()=>{});
+$('#theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'};
+$('#rp').innerHTML=R.map(r=>`<option value="${r.id}">${r.name}</option>`).join('');$('#ca').onchange=()=>$('#rp').value={Hostel:1,Food:1,Academics:2,Placements:2,Transport:3,Campus:3}[$('#ca').value];
+$('#ca').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('#og').innerHTML=ORGS.map(c=>`<option>${c}</option>`).join('');
+const words=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3);
+$('#ti').oninput=()=>{const w=words($('#ti').value),S=$('#sim');if(w.length<2){S.hidden=true;return}
+ const m=V.map(v=>({v,n:words(v.title+' '+v.body).filter(x=>w.includes(x)).length})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).slice(0,3);
+ S.hidden=!m.length;S.innerHTML='<h4>Similar voices. Stack instead of duplicating?</h4>'+m.map(x=>`<div><span>${esc(x.v.title)} · ${x.v.sup}</span><button class="sm pri" data-st="${x.v.id}">View &amp; stack</button></div>`).join('')};
+$('#sim').onclick=e=>{if(e.target.dataset.st){show('home');detail(+e.target.dataset.st)}};
+$('#post').onclick=()=>ask(()=>{
+ const t=$('#ti').value.trim(),b=$('#bo').value.trim();
+ if(t.length<10||b.length<20){$('#pm').textContent='Add a clear title (10+ chars) and details (20+ chars).';return}
+ $('#pm').textContent='';const org=$('#og').value;
+ if($('#cf').checked){priv[org]=(priv[org]||0)+1;toast('Sent privately to '+org+'. Not public.')}
+ else{const a=$('#an').checked;V.push({id:++id,t:Date.now(),title:t,body:b,cat:$('#ca').value,org,where:$('#wh').value.trim()||'Campus',anon:a,name:a?'Anonymous':user,sup:1,r:1,stack:[],status:'',resp:'',esc:0,rd:0,rv:0,ev:$('#ev').checked?1:0,cm:[],mine:1,ideas:[],vol:0,rp:+$('#rp').value});supported.add(id);gain(V[V.length-1],5);sort='n';document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x.dataset.s==='n'));toast('Your voice is live')}
+ ['ti','bo','wh'].forEach(i=>$('#'+i).value='');$('#sim').hidden=true;['ev','an','cf'].forEach(i=>$('#'+i).checked=false);show('home');
+});
+function show(v){['home','big','camp','acct','raise'].forEach(x=>$('#'+x).hidden=x!==v);document.querySelectorAll('nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));render();scrollTo(0,0);location.hash=v}
+document.querySelectorAll('nav [data-v]').forEach(a=>a.onclick=()=>show(a.dataset.v));
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>show(a.dataset.go));
+setInterval(()=>{if(open)return;const v=V.filter(v=>v.status!=='Resolved')[Math.floor(Math.random()*6)];if(!v)return;v.sup++;v.r++;if(v.sup===25&&!v.esc)v.esc=Date.now();render()},4000);
+(()=>{const R_=(a,b)=>a+Math.random()*(b-a),ns='';let w='',st='',pp='';
+[[200,455,170,130],[380,410,180,170],[640,400,180,180],[830,445,180,140]].forEach(b=>{for(let x=b[0]+14;x<b[0]+b[2]-14;x+=26)for(let y=b[1]+16;y<b[1]+b[3]-12;y+=30)if(Math.random()<.45)w+=`<rect x="${x}" y="${y}" width="10" height="14" rx="2"/>`});
+for(let i=0;i<60;i++)st+=`<circle cx="${R_(0,1200)}" cy="${R_(0,300)}" r="${R_(.6,1.8)}" opacity="${R_(.3,.9)}" class="tw"/>`;
+for(let i=0;i<46;i++){const x=R_(20,1180),y=R_(640,780),k=(y-560)/220,u=.55+k*.9,up=Math.random()<.45;pp+=`<g transform="translate(${x} ${y}) scale(${u})"><circle cy="-34" r="5.5" stroke="none"/><path d="M0 -28V-6M0 -24L${up?-9:-7} ${up?-40:-14}M0 -24L${up?9:7} ${up?-42:-14}M0 -6L-5 8M0 -6L5 8" fill="none" stroke-width="3.4"/></g>`}
+$('#wn').innerHTML=w;$('#st').innerHTML=st;$('#pp').innerHTML=pp;
+const c=()=>{$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('#hs').textContent=V.length+' voices \u00b7 '+V.reduce((a,v)=>a+v.sup,0).toLocaleString()+' supports \u00b7 '+V.filter(v=>v.esc&&v.status!=='Resolved').length+' escalated'};c();setInterval(c,1000)})();
+render();const h=location.hash.slice(1);if(['big','camp','acct','raise'].includes(h))show(h);
+</script>
+</body>
+</html>
